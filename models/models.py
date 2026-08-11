@@ -6,13 +6,16 @@ class EventType(str, Enum):
     FILE_READ = "FILE_READ"
     FILE_WRITE = "FILE_WRITE"
     COMMAND_EXEC = "COMMAND_EXEC"  # Standardized to match the official normalizer token
+    LLM_CALL = "llm_call"
 
 class NormalizedEvent(BaseModel):
+    execution_id: str
     event_type: EventType
     target: str
     payload: str
     status: str
     timestamp: str
+    turn_id: Optional[str] = None
     input_tokens: int = 0       
     output_tokens: int = 0      
     cache_read_tokens: int = 0  
